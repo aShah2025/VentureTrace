@@ -13,7 +13,7 @@ const withUnit = (value: number, unit: LeverSpec["unit"]) =>
   unit === "$" ? `$${grouped.format(value)}` : `${grouped.format(value)}${unit}`;
 
 export const Lever = ({ spec, value, onChange }: LeverProps) => {
-  const { label, unit, min, max, step } = spec;
+  const { label, hint, unit, min, max, step } = spec;
   const id = useId();
   // Text being typed. Null means "show the live value".
   const [draft, setDraft] = useState<string | null>(null);
@@ -60,13 +60,17 @@ export const Lever = ({ spec, value, onChange }: LeverProps) => {
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-[13px] text-muted">
-          {label}
-        </label>
-        <div className="num flex h-8 w-32 shrink-0 items-center rounded-[2px] border border-line bg-canvas px-2 text-sm focus-within:border-ink focus-within:bg-paper">
+        <div className="min-w-0 leading-tight">
+          <label htmlFor={id} className="text-[13px] font-medium">
+            {label}
+          </label>
+          <p id={`${id}-hint`} className="mt-0.5 text-[11px] text-muted">{hint}</p>
+        </div>
+        <div className="num flex h-8 w-28 shrink-0 items-center rounded-[2px] border border-line bg-canvas px-2 text-sm focus-within:border-ink focus-within:bg-paper">
           {unit === "$" && <span aria-hidden className="text-muted">$</span>}
           <input
             id={id}
+            aria-describedby={`${id}-hint`}
             type="text"
             inputMode="decimal"
             autoComplete="off"

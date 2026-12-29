@@ -2,9 +2,9 @@ import { COHORT_SIZE, simulateCohort, type CohortMonth, type Inputs } from "@/li
 import { money } from "@/lib/format";
 
 const ROWS: { label: string; read: (month: CohortMonth) => string }[] = [
-  { label: "Remaining active customers", read: (m) => m.remaining.toFixed(1) },
-  { label: "Monthly cohort revenue", read: (m) => money(m.revenue) },
-  { label: "Cumulative gross revenue", read: (m) => money(m.cumulativeRevenue) },
+  { label: "Customers still here", read: (m) => m.remaining.toFixed(1) },
+  { label: "Paid this month", read: (m) => money(m.revenue) },
+  { label: "Paid so far", read: (m) => money(m.cumulativeRevenue) },
 ];
 
 const profitCellClass = (month: number, paybackMonth: number | null) => {
@@ -23,10 +23,10 @@ export const CohortTab = ({ inputs }: { inputs: Inputs }) => {
   return (
     <>
       <h2 className="font-serif text-2xl font-medium">
-        One cohort of <span className="num text-[0.85em]">{COHORT_SIZE}</span> customers, followed for a year
+        What happens to <span className="num text-[0.85em]">{COHORT_SIZE}</span> new customers over a year
       </h2>
       <p className="mt-1.5 max-w-prose text-sm text-muted">
-        Acquiring them costs <span className="num text-ink">{money(acquisitionCost)}</span> up front.{" "}
+        Some leave every month, and the rest keep paying. Winning them costs <span className="num text-ink">{money(acquisitionCost)}</span> up front.{" "}
         {paybackMonth === null ? (
           <>
             They do not earn that back within 12 months and finish{" "}
@@ -59,7 +59,7 @@ export const CohortTab = ({ inputs }: { inputs: Inputs }) => {
               </tr>
             ))}
             <tr className="border-t border-line">
-              <th scope="row" className={`${labelCell} bg-paper`}>Net cohort profit after CAC</th>
+              <th scope="row" className={`${labelCell} bg-paper`}>Profit after cost to win them</th>
               {months.map(({ month, netProfit }) => (
                 <td key={month} className={`px-1.5 py-2.5 align-top ${profitCellClass(month, paybackMonth)}`}>
                   {money(netProfit)}
@@ -76,8 +76,8 @@ export const CohortTab = ({ inputs }: { inputs: Inputs }) => {
       </div>
 
       <p className="mt-3 max-w-prose text-xs leading-relaxed text-muted">
-        This can land later than the CAC payback metric above, which divides CAC by ARPU and ignores
-        customers who leave along the way.
+        Red means the startup is still out of pocket. Green means it is ahead. This can land later than the
+        payback time above, which ignores customers who leave along the way.
       </p>
     </>
   );

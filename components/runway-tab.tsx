@@ -16,13 +16,14 @@ import { axisMoney, count, money } from "@/lib/format";
 const SCENARIOS: {
   key: ScenarioKey;
   name: string;
+  term: string;
   note: string;
   color: string;
   dash?: string;
 }[] = [
-  { key: "base", name: "Base", note: "Your inputs", color: "#18181B" },
-  { key: "bull", name: "Bull", note: "Churn -20%, CAC -15%", color: "#059669", dash: "8 4" },
-  { key: "bear", name: "Bear", note: "Churn +40%, CAC +30%", color: "#DC2626", dash: "3 3" },
+  { key: "base", name: "Expected", term: "base case", note: "Your numbers as entered", color: "#18181B" },
+  { key: "bull", name: "Better", term: "bull case", note: "20% fewer leave, 15% cheaper to win", color: "#059669", dash: "8 4" },
+  { key: "bear", name: "Worse", term: "bear case", note: "40% more leave, 30% costlier to win", color: "#DC2626", dash: "3 3" },
 ];
 
 const CHART_HEIGHT = 340;
@@ -117,7 +118,7 @@ const MonthlyTable = ({ scenarios }: Pick<Analysis, "scenarios">) => (
       <table className="num w-full text-right text-[11px] whitespace-nowrap">
         <thead className="bg-sand text-muted">
           <tr>
-            {["Month", "New", "Churned", "Active", "Revenue", "CAC spend", "Net cash flow", "Base cash", "Bull cash", "Bear cash"].map((heading) => (
+            {["Month", "New", "Churned", "Active", "Revenue", "CAC spend", "Net cash flow", "Expected cash", "Better cash", "Worse cash"].map((heading) => (
               <th key={heading} scope="col" className="px-3 py-2 font-medium">{heading}</th>
             ))}
           </tr>
@@ -162,16 +163,21 @@ export const RunwayTab = ({ analysis: { scenarios } }: { analysis: Analysis }) =
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="font-serif text-2xl font-medium">Ending cash by month</h2>
+        <h2 className="font-serif text-2xl font-medium">Money in the bank, month by month</h2>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           {SCENARIOS.map(({ key, name, color, dash }) => (
             <li key={key} className="flex items-center gap-1.5">
               <LineSample color={color} dash={dash} />
-              {name} case
+              {name}
             </li>
           ))}
         </ul>
       </div>
+
+      <p className="mt-1.5 max-w-prose text-sm text-muted">
+        If a line drops below the red zero line, the startup has run out of money. The dashed lines show
+        what happens if things go better or worse than you expect.
+      </p>
 
       <div className="mt-3" role="group" aria-label="Line chart of ending cash for the base, bull and bear cases, Month 0 to Month 24">
         <ResponsiveContainer width="100%" height={CHART_HEIGHT} initialDimension={{ width: 760, height: CHART_HEIGHT }}>
@@ -240,7 +246,7 @@ export const RunwayTab = ({ analysis: { scenarios } }: { analysis: Analysis }) =
       </div>
 
       <div className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-3">
-        {SCENARIOS.map(({ key, name, note, color, dash }) => {
+        {SCENARIOS.map(({ key, name, term, note, color, dash }) => {
           const simulation = scenarios[key];
           const final = simulation.rows[HORIZON_MONTHS];
           const status = runwayStatus(simulation);
@@ -248,9 +254,10 @@ export const RunwayTab = ({ analysis: { scenarios } }: { analysis: Analysis }) =
             <section key={key} className="bg-paper px-4 py-3" aria-label={`${name} case summary`}>
               <h3 className="flex items-center gap-2 text-sm font-semibold">
                 <LineSample color={color} dash={dash} />
-                {name} case
+                {name}
+                <span className="text-xs font-normal text-muted">({term})</span>
               </h3>
-              <p className="num mt-0.5 text-[11px] text-muted">{note}</p>
+              <p className="mt-0.5 text-xs text-muted tabular-nums">{note}</p>
               <p className={`num mt-2 text-xs leading-snug font-semibold sm:min-h-[3.2em] ${status.tone}`}>{status.text}</p>
               <dl className="mt-2 flex flex-col gap-1 text-xs">
                 <div className="flex flex-wrap justify-between gap-x-2">

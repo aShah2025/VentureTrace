@@ -15,6 +15,7 @@ import {
 import { niceTicks } from "./chart-scale";
 import { axisMoney, compactMoney, money, ratioText, signed, unitMoney } from "./format";
 import { getMemoPoints, getVerdict, rankFixes } from "./memo";
+import { getSummary } from "./summary";
 import { LEVER_GROUPS, PRESETS } from "./presets";
 
 const b2b = PRESETS[0].inputs;
@@ -117,11 +118,20 @@ describe("every corner of the input ranges", () => {
     for (let mask = 0; mask < 2 ** specs.length; mask++) {
       const inputs = Object.fromEntries(specs.map((s, i) => [s.key, mask & (1 << i) ? s.max : s.min])) as Inputs;
       const a = analyze(inputs);
-      const text = getMemoPoints(a).map((p) => p.body).join(" ");
+      const text = getMemoPoints(a).map((p) => p.body).join(" ") + Object.values(getSummary(a)).join(" ");
       expect(text).not.toMatch(/NaN|undefined|null|Infinity/);
       expect(a.scenarios.bear.rows.every((r) => Number.isFinite(r.endingCash) && r.activeCustomers >= 0)).toBe(true);
       expect(rankFixes(a)).toHaveLength(3);
     }
+  });
+});
+
+describe("plain-English summary", () => {
+  it("leads with what happens to each kind of company", () => {
+    expect(getSummary(analyze(b2b)).headline).toBe("This startup starts bringing in more than it spends in Month 9.");
+    expect(getSummary(analyze(PRESETS[2].inputs)).headline).toBe("This startup runs out of money in Month 5.");
+    const losing = analyze({ ...flat, arpu: 10, cac: 200, startingCash: 1e6 });
+    expect(getSummary(losing)).toMatchObject({ band: "danger", headline: "This startup loses money on every customer." });
   });
 });
 

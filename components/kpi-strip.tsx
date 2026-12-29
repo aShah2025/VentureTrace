@@ -40,11 +40,14 @@ const Delta = ({ now, before, format, lowerIsBetter = false }: DeltaProps) => {
   );
 };
 
-type KpiProps = { label: string; value: string; delta: ReactNode; children: ReactNode };
+type KpiProps = { label: string; term: string; value: string; delta: ReactNode; children: ReactNode };
 
-const Kpi = ({ label, value, delta, children }: KpiProps) => (
+const Kpi = ({ label, term, value, delta, children }: KpiProps) => (
   <div className="flex flex-col bg-paper px-4 py-3.5">
-    <dt className="text-[13px] text-muted">{label}</dt>
+    <dt className="text-[13px] leading-snug font-medium">
+      {label}
+      <span className="block text-[11px] font-normal text-muted">{term}</span>
+    </dt>
     <dd className="mt-1 flex flex-col items-start gap-1.5">
       <span className="num text-[26px] leading-tight font-semibold tracking-tight">{value}</span>
       {delta}
@@ -65,7 +68,7 @@ export const KpiStrip = ({ analysis, pinned, onUnpin }: KpiStripProps) => {
       {pinned && (
         <div className="flex items-center justify-between gap-3 border border-b-0 border-line bg-sand px-4 py-1.5 text-xs text-muted">
           <span>
-            Comparing with pinned baseline: <strong className="font-semibold text-ink">{pinned.name}</strong>
+            Comparing with your pinned numbers: <strong className="font-semibold text-ink">{pinned.name}</strong>
           </span>
           <button type="button" onClick={onUnpin} className="inline-flex shrink-0 items-center gap-1 py-1 font-medium text-ink hover:underline">
             <X size={13} aria-hidden />
@@ -75,14 +78,16 @@ export const KpiStrip = ({ analysis, pinned, onUnpin }: KpiStripProps) => {
       )}
       <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
         <Kpi
-          label="Customer lifetime value (LTV)"
+          label="What a customer is worth"
+          term="Lifetime value (LTV)"
           value={ltv >= 1e6 ? compactMoney(ltv, 2) : money(ltv)}
           delta={before && <Delta now={ltv} before={before.ltv} format={money} />}
         >
-          Avg Lifespan: <span className="num">{monthsText(lifespan)}</span>
+          Stays <span className="num">{monthsText(lifespan)}</span> on average
         </Kpi>
         <Kpi
-          label="LTV : CAC ratio"
+          label="Money back per $1 spent"
+          term="LTV : CAC ratio"
           value={ratioText(ratio)}
           delta={before && <Delta now={ratio} before={before.ratio} format={(v) => `${v.toFixed(2)}x`} />}
         >
@@ -91,7 +96,8 @@ export const KpiStrip = ({ analysis, pinned, onUnpin }: KpiStripProps) => {
           </span>
         </Kpi>
         <Kpi
-          label="CAC payback period"
+          label="Time to earn back the cost"
+          term="CAC payback period"
           value={monthsText(payback)}
           delta={before && <Delta now={payback} before={before.payback} format={monthsText} lowerIsBetter />}
         >
@@ -100,7 +106,8 @@ export const KpiStrip = ({ analysis, pinned, onUnpin }: KpiStripProps) => {
           </span>
         </Kpi>
         <Kpi
-          label="Implied Month 24 valuation"
+          label="Possible value in 2 years"
+          term="Implied Month 24 valuation"
           value={compactMoney(valuation)}
           delta={before && <Delta now={valuation} before={before.valuation} format={money} />}
         >

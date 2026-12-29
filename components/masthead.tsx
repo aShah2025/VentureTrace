@@ -22,17 +22,17 @@ export const Masthead = ({ isPinned, canReset, onPin, onReset }: MastheadProps) 
       <button
         type="button"
         onClick={onPin}
-        title={isPinned ? "Replace the pinned scenario with the current one" : "Save the current scenario to compare against"}
+        title={isPinned ? "Replace the pinned numbers with the current ones" : "Remember these numbers, then change things to see the difference"}
         className={`${buttonClass} border-ink bg-ink text-paper hover:bg-ink/85`}
       >
         <Pin size={14} aria-hidden />
-        Pin Baseline
+        Pin to compare
       </button>
       <button
         type="button"
         onClick={onReset}
         disabled={!canReset}
-        title="Restore the selected archetype's defaults"
+        title="Go back to this example's original numbers"
         className={`${buttonClass} border-line bg-paper hover:bg-sand disabled:text-muted disabled:opacity-60 disabled:hover:bg-paper`}
       >
         <RotateCcw size={14} aria-hidden />

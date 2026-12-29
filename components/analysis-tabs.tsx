@@ -5,9 +5,9 @@ import { MemoTab } from "./memo-tab";
 import { RunwayTab } from "./runway-tab";
 
 const TABS = [
-  { id: "runway", label: "24-Month Runway & Stress Test" },
-  { id: "cohort", label: "12-Month Cohort Retention & Payback Matrix" },
-  { id: "memo", label: "VC Deal Memo & Sensitivity Matrix" },
+  { id: "runway", label: "Will the cash last?", term: "24-Month Runway & Stress Test" },
+  { id: "cohort", label: "When do customers pay off?", term: "12-Month Cohort Retention & Payback Matrix" },
+  { id: "memo", label: "Would an investor say yes?", term: "VC Deal Memo & Sensitivity Matrix" },
 ] as const;
 
 type AnalysisTabsProps = { analysis: Analysis; scenarioName: string };
@@ -56,6 +56,7 @@ export const AnalysisTabs = ({ analysis, scenarioName }: AnalysisTabsProps) => {
               }`}
             >
               {tab.label}
+              <span className="mt-0.5 hidden text-[11px] font-normal text-muted sm:block">{tab.term}</span>
             </button>
           );
         })}

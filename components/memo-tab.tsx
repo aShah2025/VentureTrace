@@ -9,6 +9,12 @@ import { percent, ratioText, unitMoney } from "@/lib/format";
 import { getMemoPoints, getVerdict } from "@/lib/memo";
 import { TONE } from "./tone";
 
+const PLAIN_VERDICT = {
+  healthy: "In plain terms: worth investing in.",
+  watch: "In plain terms: maybe. Look closer first.",
+  danger: "In plain terms: don't invest. Investors say \"pass\" to mean no.",
+};
+
 const shiftLabel = (shift: number) =>
   shift === 0 ? "Base" : `${shift > 0 ? "+" : ""}${shift}%`;
 
@@ -29,6 +35,7 @@ const Memo = ({ analysis, scenarioName }: MemoTabProps) => {
       </dl>
       <div className={`mt-4 border-l-4 px-4 py-3 ${TONE[verdict.band].pill}`} role="status">
         <p className="text-2xl leading-tight font-semibold">{verdict.label}</p>
+        <p className="mt-0.5 text-[15px] font-semibold text-ink">{PLAIN_VERDICT[verdict.band]}</p>
         <p className="mt-1 text-[15px] leading-snug text-ink">{verdict.reason}</p>
       </div>
       <ol className="mt-5 flex flex-col gap-4">
@@ -66,9 +73,10 @@ const Sensitivity = ({ inputs }: { inputs: Inputs }) => {
   const axisNote = "block text-[10px] font-normal text-muted";
   return (
     <section>
-      <h2 className="font-serif text-2xl font-medium">LTV:CAC sensitivity</h2>
+      <h2 className="font-serif text-2xl font-medium">What if things change?</h2>
       <p className="mt-1 max-w-prose text-sm text-muted">
-        How the ratio moves when churn and CAC shift together. Read across for CAC, down for churn.
+        Each box shows the money back per $1 spent on winning customers (LTV:CAC). Move right and customers
+        cost more to win. Move down and more of them leave. Green is healthy.
       </p>
       <div className="mt-3 overflow-x-auto border border-line" tabIndex={0} role="region" aria-label="LTV to CAC sensitivity matrix">
         <table className="num w-full min-w-[440px] table-fixed text-center text-xs">

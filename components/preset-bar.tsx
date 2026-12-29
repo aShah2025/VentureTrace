@@ -8,7 +8,7 @@ type PresetBarProps = {
 };
 
 export const PresetBar = ({ activeId, isEdited, onSelect }: PresetBarProps) => (
-  <nav aria-label="Benchmark archetypes" className="mt-4">
+  <nav aria-label="Example companies" className="mt-4">
     <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
       {PRESETS.map((preset) => {
         const isActive = preset.id === activeId;
@@ -30,7 +30,7 @@ export const PresetBar = ({ activeId, isEdited, onSelect }: PresetBarProps) => (
               </span>
               <span className="mt-0.5 block text-xs text-muted">{preset.tag}</span>
               <span className="num mt-1 block text-[11px] text-muted">
-                {unitMoney(preset.inputs.arpu)}/mo, {unitMoney(preset.inputs.cac)} CAC, {percent(preset.inputs.churn)} churn
+                {unitMoney(preset.inputs.arpu)}/mo price, {percent(preset.inputs.churn)} leave monthly
               </span>
             </button>
           </li>

@@ -4,11 +4,13 @@ import { useMemo, useState } from "react";
 import { analyze, type Inputs } from "@/lib/engine";
 import { PRESETS } from "@/lib/presets";
 import { AnalysisTabs } from "./analysis-tabs";
+import { Intro } from "./intro";
 import { KpiStrip } from "./kpi-strip";
 import { LeverRail } from "./lever-rail";
 import { Masthead } from "./masthead";
 import { Methodology } from "./methodology";
 import { PresetBar } from "./preset-bar";
+import { SummaryBanner } from "./summary-banner";
 
 export type Baseline = { name: string; inputs: Inputs };
 
@@ -38,6 +40,7 @@ export const Terminal = () => {
         onPin={() => setBaseline({ name: scenarioName, inputs })}
         onReset={() => setInputs(preset.inputs)}
       />
+      <Intro />
       <PresetBar
         activeId={presetId}
         isEdited={isEdited}
@@ -46,6 +49,7 @@ export const Terminal = () => {
           setInputs(next.inputs);
         }}
       />
+      <SummaryBanner analysis={analysis} />
       <main className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         <div className="min-w-0 lg:sticky lg:top-4 lg:col-span-4">
           <LeverRail
